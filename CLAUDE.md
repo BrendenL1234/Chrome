@@ -3,9 +3,10 @@
 Rules-based Bitcoin agent in Python: daily trend read, cost-aware backtests, paper
 trading, guarded live trading through ccxt. `README.md` has the research and results.
 
-**Next work: implement the plan in `docs/PLAN.md`.** Read it before changing code.
-It is the owner's and his partner Joe's plan; it has open questions that must be
-answered by the owner before the parts they block are built.
+**Next work: build the monitoring system in `docs/MONITOR_SPEC.md`.** Read it
+before changing code. It is the owner's brief and takes priority over
+`docs/PLAN.md` (Joe's earlier plan), whose trading steps are on hold. `PLAN.md`
+still has open questions the owner must answer before the parts they block are built.
 
 ## Commands
 
@@ -30,6 +31,10 @@ btc-agent status
 - `state/` (gitignored) - paper balances, journal, trades
 
 ## Rules that must not be weakened
+
+- **Monitoring and simulation only** until the owner explicitly authorizes trading
+  in this chat. Do not place trades, connect funded or trading-enabled API keys,
+  or move funds. Public market data needs no keys.
 
 - Paper mode stays the default. Real orders need `mode = "live"` and
   `BTC_AGENT_LIVE=yes-real-money`.
